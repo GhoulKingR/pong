@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfxbpueurwxik"]
+
+[ext_resource type="Texture2D" uid="uid://djpf8d3unjokt" path="res://arts/Computer.png" id="1_5i68j"]
+[ext_resource type="Script" uid="uid://tdbs31p6370b" path="res://scripts/cpu.gd" id="1_16h3v"]
+
+[node name="CPU" type="CharacterBody2D"]
+script = ExtResource("1_16h3v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_5i68j")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(8, -59, 8, 59, -9, 48, -9, -50)

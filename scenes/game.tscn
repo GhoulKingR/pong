@@ -1,0 +1,167 @@
+[gd_scene load_steps=20 format=3 uid="uid://djwewioeynbpj"]
+
+[ext_resource type="Script" uid="uid://tfnndaytre5u" path="res://scripts/game.gd" id="1_gee14"]
+[ext_resource type="Texture2D" uid="uid://dnd4rb4f6ikhi" path="res://arts/Board.png" id="2_iywne"]
+[ext_resource type="PackedScene" uid="uid://qet1tfjqc86l" path="res://scenes/player.tscn" id="2_p57ef"]
+[ext_resource type="FontFile" uid="uid://b3bvp6laducl3" path="res://assets/Teko.ttf" id="3_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bfxbpueurwxik" path="res://scenes/cpu.tscn" id="3_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://scenes/ball.tscn" id="4_gee14"]
+[ext_resource type="Texture2D" uid="uid://2noe5c67o4pj" path="res://arts/ScoreBar.png" id="4_u5sy4"]
+[ext_resource type="Script" uid="uid://dys7yle1vyuk7" path="res://scripts/gamebar.gd" id="5_gee14"]
+[ext_resource type="PackedScene" uid="uid://b8tj0fuh7xn8h" path="res://scenes/gameover.tscn" id="9_0tnpc"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lbhrr"]
+distance = -227.5
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_iywne"]
+distance = -227.5
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_u5sy4"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gee14"]
+
+[sub_resource type="FontVariation" id="FontVariation_lbhrr"]
+base_font = ExtResource("3_p57ef")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_iywne"]
+font = SubResource("FontVariation_lbhrr")
+font_size = 17
+font_color = Color(0.33333334, 0.23921569, 0.32156864, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_p57ef"]
+base_font = ExtResource("3_p57ef")
+variation_opentype = {
+2003265652: 600
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_u5sy4"]
+font = SubResource("FontVariation_p57ef")
+font_size = 18
+
+[sub_resource type="FontVariation" id="FontVariation_gee14"]
+base_font = ExtResource("3_p57ef")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_0tnpc"]
+font = SubResource("FontVariation_gee14")
+font_size = 32
+font_color = Color(0, 0.011764706, 0.039215688, 1)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_gee14")
+
+[node name="Board" type="Sprite2D" parent="."]
+position = Vector2(401, 274.5)
+texture = ExtResource("2_iywne")
+
+[node name="boundary_bottom" type="StaticBody2D" parent="Board"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Board/boundary_bottom"]
+position = Vector2(0, 0.5)
+shape = SubResource("WorldBoundaryShape2D_lbhrr")
+
+[node name="boundary_top" type="StaticBody2D" parent="Board"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Board/boundary_top"]
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_iywne")
+
+[node name="Player" parent="Board" instance=ExtResource("2_p57ef")]
+position = Vector2(338, 0)
+
+[node name="CPU" parent="Board" instance=ExtResource("3_u5sy4")]
+position = Vector2(-338, 0)
+
+[node name="Ball" parent="Board" instance=ExtResource("4_gee14")]
+
+[node name="player_lose" type="StaticBody2D" parent="Board"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Board/player_lose"]
+position = Vector2(401, 0)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_u5sy4")
+
+[node name="cpu_lose" type="StaticBody2D" parent="Board"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Board/cpu_lose"]
+position = Vector2(-401, 0)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_gee14")
+
+[node name="Gamebar" type="Node" parent="."]
+script = ExtResource("5_gee14")
+
+[node name="ColorRect" type="ColorRect" parent="Gamebar"]
+offset_left = 313.0
+offset_right = 489.0
+offset_bottom = 47.0
+color = Color(0, 0.011764706, 0.039215688, 1)
+
+[node name="Label" type="Label" parent="Gamebar/ColorRect"]
+layout_mode = 0
+offset_left = 75.0
+offset_right = 101.0
+offset_bottom = 26.0
+text = "TIME"
+label_settings = SubResource("LabelSettings_iywne")
+uppercase = true
+
+[node name="Timer" type="Label" parent="Gamebar/ColorRect"]
+layout_mode = 0
+offset_left = 73.5
+offset_top = 21.0
+offset_right = 102.5
+offset_bottom = 48.0
+text = "0:00"
+label_settings = SubResource("LabelSettings_u5sy4")
+uppercase = true
+
+[node name="Timer2" type="Timer" parent="Gamebar/ColorRect"]
+process_callback = 0
+autostart = true
+
+[node name="ScoreBarL" type="Sprite2D" parent="Gamebar"]
+position = Vector2(170.5, 23.5)
+texture = ExtResource("4_u5sy4")
+
+[node name="ScoreL" type="Label" parent="Gamebar"]
+clip_contents = true
+offset_left = 274.0
+offset_right = 314.0
+offset_bottom = 47.0
+text = "0"
+label_settings = SubResource("LabelSettings_0tnpc")
+horizontal_alignment = 2
+clip_text = true
+
+[node name="ScoreBarR" type="Sprite2D" parent="Gamebar"]
+position = Vector2(631.5, 23.5)
+rotation = -3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("4_u5sy4")
+
+[node name="ScoreR" type="Label" parent="Gamebar"]
+clip_contents = true
+offset_left = 488.0
+offset_right = 528.0
+offset_bottom = 47.0
+text = "0"
+label_settings = SubResource("LabelSettings_0tnpc")
+clip_text = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(401, 251)
+
+[node name="Gameover" parent="." instance=ExtResource("9_0tnpc")]
+visible = false
+offset_top = 47.0
+offset_bottom = 502.0
+
+[connection signal="win" from="Board/Ball" to="Gamebar" method="_on_ball_win"]
+[connection signal="timeup" from="Gamebar" to="." method="_on_gamebar_timeup"]
+[connection signal="timeout" from="Gamebar/ColorRect/Timer2" to="Gamebar" method="_on_timer_2_timeout"]
